@@ -5,6 +5,9 @@ import com.knowledgegap.entity.Employee;
 import com.knowledgegap.entity.Role;
 import com.knowledgegap.repository.EmployeeRepository;
 import com.knowledgegap.repository.RoleRepository;
+import com.knowledgegap.repository.CompetencyRepository;
+import com.knowledgegap.repository.SkillRepository;
+import com.knowledgegap.repository.EmployeeSkillRepository;
 import com.knowledgegap.security.JWTService;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -14,6 +17,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
 import java.util.Optional;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.mockito.ArgumentMatchers.any;
@@ -29,6 +33,15 @@ class AuthenticationServiceTest {
 
     @Mock
     private RoleRepository roleRepository;
+
+    @Mock
+    private CompetencyRepository competencyRepository;
+
+    @Mock
+    private SkillRepository skillRepository;
+
+    @Mock
+    private EmployeeSkillRepository employeeSkillRepository;
 
     @Mock
     private PasswordEncoder passwordEncoder;
@@ -53,6 +66,7 @@ class AuthenticationServiceTest {
         when(employeeRepository.findByEmail(anyString())).thenReturn(Optional.empty());
         when(roleRepository.findByRoleName("MANAGER")).thenReturn(Optional.empty());
         when(roleRepository.save(any(Role.class))).thenAnswer(invocation -> invocation.getArgument(0));
+        when(competencyRepository.findByDesignation(anyString())).thenReturn(List.of());
         when(passwordEncoder.encode(anyString())).thenReturn("encoded-password");
         when(jwtService.generateToken(anyString(), anyString())).thenReturn("token");
 

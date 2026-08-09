@@ -21,6 +21,24 @@ export const getCompetenciesByDesignation = async (designation) => {
 };
 
 // Get employee skills
-export const getEmployeeSkills = async () => {
+export const getEmployeeSkills = async (employeeId) => {
+  if (employeeId) {
+    return await api.get(`/employee-skills/employee/${employeeId}`);
+  }
+  return await api.get("/employee-skills");
+};
+
+// Get all skills
+export const getAllSkills = async () => {
+  return await api.get("/skills");
+};
+
+// Get all employees
+export const getAllEmployees = async () => {
+  return await api.get("/employees");
+};
+
+// Get all employee skills
+export const getAllEmployeeSkills = async () => {
   return await api.get("/employee-skills");
 };
